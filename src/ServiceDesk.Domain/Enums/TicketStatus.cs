@@ -8,6 +8,8 @@ public enum TicketStatus
 
     Resolved = 3,
 
-    Closed = 4
+    Closed = 4,
+
+    Cancelled = 5
 
 }

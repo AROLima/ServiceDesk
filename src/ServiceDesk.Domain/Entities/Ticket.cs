@@ -39,6 +39,41 @@ public class Ticket
         CreatedAt = DateTime.UtcNow;
     }
 
+    public void StartProgress()
+    {
+        if(Status != TicketStatus.Open)
+            throw new InvalidOperationException("Only open tickets can be started.");
+
+        Status = TicketStatus.InProgress;   
+        UpdatedAt = DateTime.UtcNow;
+    }
+    public void Resolve()
+    {
+        if (Status != TicketStatus.InProgress)
+            throw new InvalidOperationException("Only tickets in progress can be resolved.");
+
+        Status = TicketStatus.Resolved;
+        UpdatedAt = DateTime.UtcNow;
+    }
+    public void Close()
+    {
+        if (Status != TicketStatus.Resolved)
+            throw new InvalidOperationException("Only resolved tickets can be closed.");
+
+        Status = TicketStatus.Closed;
+        ClosedAt = DateTime.UtcNow;
+        UpdatedAt = ClosedAt;
+    }
+
+    public void Cancel()
+    {
+        if(Status != TicketStatus.Open &&
+           Status != TicketStatus.InProgress)
+            throw new InvalidOperationException("Only open or in-progress tickets can be cancelled.");
+
+        Status = TicketStatus.Cancelled;
+        ClosedAt = DateTime.UtcNow;
+        UpdatedAt = ClosedAt;
+    }
+
 }
-
-

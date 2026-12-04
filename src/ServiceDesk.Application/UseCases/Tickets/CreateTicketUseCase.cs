@@ -3,7 +3,7 @@ using ServiceDesk.Application.Interfaces;
 using ServiceDesk.Domain.Entities;
 using ServiceDesk.Application.Mappings;
 
-namespace ServiceDesk.Application.UseCases;
+namespace ServiceDesk.Application.UseCases.Tickets;
 
 public class CreateTicketUseCase(ITicketRepository repository)
 {

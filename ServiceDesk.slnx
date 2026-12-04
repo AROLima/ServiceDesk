@@ -6,6 +6,7 @@
     <Project Path="src/ServiceDesk.Infrastructure/ServiceDesk.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/ServiceDesk.Application.Tests/ServiceDesk.Application.Tests.csproj" />
     <Project Path="tests/ServiceDesk.Domain.Tests/ServiceDesk.Domain.Tests.csproj" />
   </Folder>
 </Solution>

@@ -13,6 +13,7 @@ public class Ticket
     public DateTime? UpdatedAt { get; private set; }
     public DateTime? ClosedAt { get; private set; }
 
+
     public Ticket(
         string title,
         string description,
